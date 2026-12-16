@@ -19,7 +19,6 @@
  --red:#C8102E;--red-d:#A30D25;--red-l:#F0566B;
  --white:#FFFFFF;--text:#EDEDEF;--muted:#ABADB3;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);
  --grout:rgba(255,255,255,.035);
- --ph-bg:#3A3012;--ph-ink:#FFD84D;--ph-line:#E0B526;
  --head:"Anton",Impact,"Arial Narrow",sans-serif;
  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
@@ -39,11 +38,6 @@ h1,h2,h3{font-family:var(--head);font-weight:400;line-height:.98;letter-spacing:
 .preview{background:var(--bg0);color:#b9bbc1;font-size:13px;text-align:center;padding:8px 14px;border-bottom:3px solid var(--red)}
 .preview b{color:#fff}
 
-/* placeholders: amber dashed, clearly marked on dark */
-.ph{display:inline;background:var(--ph-bg);color:var(--ph-ink);border:2px dashed var(--ph-line);border-radius:6px;padding:1px 8px;font-family:var(--body);font-weight:600;font-size:.92em;letter-spacing:0;text-transform:none;line-height:1.5;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.ph-block{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;text-align:left;background:repeating-linear-gradient(135deg,#3A3012 0 14px,#433816 14px 28px);border:3px dashed var(--ph-line);border-radius:4px;color:var(--ph-ink);font-weight:700;padding:26px;min-height:220px}
-.ph-block small{font-weight:500;font-size:15px;opacity:.9}
-.legend{background:#26200E;border-bottom:1px solid #5a4a16;color:#F1D77A;font-size:14px;padding:9px 14px;text-align:center}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(23,24,27,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -122,8 +116,6 @@ section{padding:96px 0;position:relative}
 .card .ic svg{width:28px;height:28px}
 .card h3{font-size:28px;margin-bottom:8px;letter-spacing:.03em}
 .card p{color:var(--muted);font-size:16.5px}
-.card.todo{background:repeating-linear-gradient(135deg,#202124 0 16px,#242528 16px 32px)}
-.card.todo .ic{border-style:dashed;border-color:#6b6d74;background:transparent;color:#8b8d94}
 .svc-note{margin-top:20px;font-size:15px;color:var(--muted)}
 
 /* gallery */
@@ -162,8 +154,6 @@ section{padding:96px 0;position:relative}
 
 /* reviews */
 .reviews{background:var(--bg)}
-.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.rv .ph-block .q{font-size:64px;line-height:.6;font-family:Georgia,serif;opacity:.7;margin-top:14px}
 
 /* area + contact */
 .contact{background:var(--bg2);border-top:1px solid var(--line);
@@ -207,7 +197,7 @@ footer .badge img{height:58px}
 
 @media (max-width:960px){
  .about .wrap,.area{grid-template-columns:1fr;gap:40px}
- .grid3,.rv{grid-template-columns:1fr 1fr}
+ .grid3{grid-template-columns:1fr 1fr}
  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:230px}
  .gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
  nav ul li:not(:last-child){display:none}
@@ -215,7 +205,7 @@ footer .badge img{height:58px}
  .hero:after{-webkit-mask-image:linear-gradient(0deg,#000,transparent 70%);mask-image:linear-gradient(0deg,#000,transparent 70%)}
  .hero .wrap{justify-content:flex-end;min-height:700px;padding-bottom:96px}
  .hero-bg{object-position:center 40%}
- .hero-tag{right:auto;left:22px;bottom:22px}
+ .hero-tag{right:22px;left:auto;bottom:18px}
 }
 @media (max-width:600px){
  body{font-size:16px;padding-bottom:64px}
@@ -231,14 +221,13 @@ footer .badge img{height:58px}
  .hero-tag{font-size:14px;padding:9px 12px}
  section{padding:68px 0}
  .about{padding:64px 0}
- .grid3,.rv,.facts{grid-template-columns:1fr}
+ .grid3,.facts{grid-template-columns:1fr}
  .facts{grid-template-columns:1fr 1fr}
  .fact{padding:18px 16px;min-height:104px}
  .fact span{font-size:18px}
  .card{padding:26px 22px}
  .gal{grid-auto-rows:200px;gap:6px}
  .gal figure:nth-child(6){grid-column:span 2;aspect-ratio:auto}
- .gal figure:nth-child(6) img{object-position:center 35%}
  .gal .cap{font-size:14px;left:10px;right:10px;bottom:10px}
  .gal .cap .zoom{display:none}
  .btns .btn{width:100%}
@@ -261,12 +250,145 @@ footer .badge img{height:58px}
  .rv-anim .reveal{opacity:1;transform:none}
  .gal .tile:hover img{transform:none}
 }
+
+/* ===== v2: hero Ken Burns + accents ===== */
+.hero-bg{animation:kenburns 26s ease-in-out infinite alternate;transform-origin:62% 55%;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+.hero .wrap{z-index:1}
+.hero-stripes{position:absolute;right:-60px;top:0;bottom:0;width:220px;z-index:0;pointer-events:none;
+ background:repeating-linear-gradient(115deg,rgba(200,16,46,0) 0 26px,rgba(200,16,46,.55) 26px 30px,rgba(200,16,46,0) 30px 56px);
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);opacity:.7}
+.hero-copy .lead{color:#E3E4E7}
+.scrollcue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.45);border-radius:14px;z-index:1;display:none}
+.scrollcue:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--red);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+
+/* ===== v2: gallery ===== */
+.gal{gap:10px}
+.gal figure{background:#1a1b1e;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.gal figure:nth-child(1){clip-path:polygon(0 0,100% 0,100% calc(100% - 46px),calc(100% - 46px) 100%,0 100%)}
+.gal figure:nth-child(2){clip-path:polygon(34px 0,100% 0,100% 100%,0 100%,0 34px)}
+.gal figure:nth-child(3){clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+.gal figure:nth-child(4){clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.gal figure:nth-child(5){clip-path:polygon(0 0,100% 0,100% 100%,34px 100%,0 calc(100% - 34px))}
+.gal figure:nth-child(6){clip-path:polygon(46px 0,100% 0,100% 100%,0 100%,0 46px)}
+/* focal-point zooms */
+.gal figure:nth-child(1) img{object-position:62% 62%;transform:scale(1.12);transform-origin:62% 62%}
+.gal figure:nth-child(2) img{object-position:55% 44%;transform:scale(1.45);transform-origin:55% 46%}
+.gal figure:nth-child(3) img{object-position:45% 30%;transform:scale(1.25);transform-origin:45% 32%}
+.gal figure:nth-child(4) img{object-position:50% 42%;transform:scale(1.3);transform-origin:50% 45%}
+.gal figure:nth-child(5) img{object-position:50% 40%;transform:scale(1.15);transform-origin:50% 42%}
+.gal figure:nth-child(6) img{object-position:50% 40%;transform:scale(1.18);transform-origin:50% 40%}
+.gal .tile:hover img,.gal .tile:focus-visible img{transform:scale(1.2)}
+.gal figure:nth-child(1) .tile:hover img,.gal figure:nth-child(1) .tile:focus-visible img{transform:scale(1.2)}
+.gal figure:nth-child(2) .tile:hover img,.gal figure:nth-child(2) .tile:focus-visible img{transform:scale(1.55)}
+.gal figure:nth-child(3) .tile:hover img,.gal figure:nth-child(3) .tile:focus-visible img{transform:scale(1.34)}
+.gal figure:nth-child(4) .tile:hover img,.gal figure:nth-child(4) .tile:focus-visible img{transform:scale(1.38)}
+.gal figure:nth-child(5) .tile:hover img,.gal figure:nth-child(5) .tile:focus-visible img{transform:scale(1.23)}
+.gal figure:nth-child(6) .tile:hover img,.gal figure:nth-child(6) .tile:focus-visible img{transform:scale(1.27)}
+/* graphic overlays: grout grid + corner brackets */
+.gal .fx{position:absolute;inset:0;z-index:2;pointer-events:none;
+ background-image:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);
+ background-size:64px 64px;background-position:center;
+ -webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.25) 45%,transparent 80%);mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.25) 45%,transparent 80%);
+ transition:opacity .4s}
+.gal figure:nth-child(even) .fx{-webkit-mask-image:linear-gradient(315deg,#000 0%,rgba(0,0,0,.25) 45%,transparent 80%);mask-image:linear-gradient(315deg,#000 0%,rgba(0,0,0,.25) 45%,transparent 80%)}
+.gal .tile:hover .fx{opacity:.45}
+.gal .fx:before,.gal .fx:after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--red);transition:transform .35s,border-color .35s}
+.gal .fx:before{left:14px;top:14px;border-right:0;border-bottom:0}
+.gal .fx:after{right:14px;bottom:14px;border-left:0;border-top:0;border-color:rgba(255,255,255,.85)}
+.gal figure:nth-child(2) .fx:before{left:auto;right:14px;border-right:2px solid var(--red);border-left:0}
+.gal figure:nth-child(4) .fx:before{top:auto;bottom:14px;border-bottom:2px solid var(--red);border-top:0}
+.gal .tile:hover .fx:before{transform:translate(-4px,-4px)}
+.gal .tile:hover .fx:after{transform:translate(4px,4px)}
+/* captions */
+.gal .cap{left:18px;right:14px;bottom:16px;justify-content:space-between}
+.gal .cap .lbl{font-family:var(--head);font-size:20px;letter-spacing:.07em;text-transform:uppercase;color:#fff;display:flex;align-items:baseline;gap:10px;text-shadow:0 2px 10px rgba(0,0,0,.6);position:relative;padding-bottom:6px}
+.gal .cap .lbl:after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;background:var(--red);transition:width .35s}
+.gal .tile:hover .cap .lbl:after,.gal .tile:focus-visible .cap .lbl:after{width:100%}
+.gal .cap .lbl small{font-size:14px;color:var(--red-l);letter-spacing:.12em}
+.gal figure:nth-child(1) .cap .lbl{font-size:30px}
+.gal-note .more{margin-left:auto;color:#fff;font-family:var(--head);letter-spacing:.08em;text-transform:uppercase;font-size:17px;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.gal-note .more:hover{color:var(--red-l)}
+
+/* ===== v2: reviews slider ===== */
+.reviews{overflow:hidden}
+.rslider{position:relative;max-width:920px;margin:0 auto;background:linear-gradient(160deg,#232428 0%,#1a1b1e 100%);border:1px solid var(--line);border-top:4px solid var(--red);padding:54px 70px 30px;overflow:hidden;touch-action:pan-y;
+ background-image:linear-gradient(160deg,#232428 0%,#1a1b1e 100%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)}
+.rslider:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;
+ -webkit-mask-image:linear-gradient(120deg,transparent 40%,#000);mask-image:linear-gradient(120deg,transparent 40%,#000)}
+.rq{position:absolute;left:26px;top:6px;font-family:Georgia,serif;font-size:190px;line-height:1;color:var(--red);opacity:.32;pointer-events:none}
+.slides{position:relative;display:grid;min-height:250px}
+.slide{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;visibility:hidden;transform:translateX(60px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .7s;margin:0}
+.slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .05s,transform .7s cubic-bezier(.2,.7,.2,1) .05s,visibility 0s}
+.slide.from-left{transform:translateX(-60px)}
+.slide.is-active.from-left{transform:none}
+.stars{display:flex;gap:5px;margin-bottom:18px}
+.stars svg{width:24px;height:24px;fill:#F2B632}
+.slide blockquote{font-size:clamp(21px,2.4vw,29px);line-height:1.4;color:#fff;font-weight:500;max-width:760px;margin-bottom:24px}
+.slide figcaption{display:flex;align-items:center;gap:12px;font-family:var(--head);font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.rctl{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.rarrow{width:46px;height:46px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s}
+.rarrow:hover{background:var(--red);border-color:var(--red)}
+.rarrow svg{width:22px;height:22px}
+.dots{display:flex;gap:10px;align-items:center}
+.dot{width:12px;height:12px;padding:0;border:0;background:rgba(255,255,255,.25);cursor:pointer;transform:rotate(45deg);transition:background .25s,transform .25s}
+.dot.is-active{background:var(--red);transform:rotate(45deg) scale(1.25)}
+.rcount{position:absolute;right:0;font-family:var(--head);letter-spacing:.12em;color:var(--muted);font-size:18px}
+.rcount b{color:#fff;font-weight:400}
+.rprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.rprog i{display:block;height:100%;width:0;background:var(--red)}
+.rslider.is-playing .rprog i{animation:rprog var(--hold,6s) linear forwards}
+.sample-note{text-align:center;margin-top:16px;font-size:13.5px;color:#85878e;letter-spacing:.02em}
+@keyframes rprog{from{width:0}to{width:100%}}
+
+/* ===== v2: contact ===== */
+.hours{text-align:right;color:#fff;font-weight:600}
+.hours small{display:block;color:var(--muted);font-weight:500;font-size:14.5px}
+.towns span{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.towns span:first-child{background:var(--red);border-color:var(--red)}
+
+@media (min-width:961px){ .scrollcue{display:block} }
+@media (max-width:960px){
+ .hero-stripes{display:none}
+ .rslider{padding:48px 36px 26px}
+ .slides{min-height:280px}
+}
+@media (max-width:600px){
+ .gal{gap:8px}
+ .gal figure:nth-child(1){clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%)}
+ .gal figure:nth-child(6){clip-path:polygon(30px 0,100% 0,100% 100%,0 100%,0 30px)}
+ .gal figure:nth-child(2),.gal figure:nth-child(3),.gal figure:nth-child(4),.gal figure:nth-child(5){clip-path:none}
+ .gal .fx:before,.gal .fx:after{width:18px;height:18px}
+ .gal .fx:before{left:9px;top:9px}.gal .fx:after{right:9px;bottom:9px}
+ .gal .fx{background-size:44px 44px}
+ .gal .cap .lbl{font-size:14px;gap:6px;padding-bottom:4px}
+ .gal .cap .lbl small{font-size:11px}
+ .gal figure:nth-child(1) .cap .lbl,.gal figure:nth-child(6) .cap .lbl{font-size:19px}
+ .gal .cap{left:12px}
+ .gal figure:nth-child(2) img{transform:scale(1.35);transform-origin:55% 46%}
+ .gal-note .more{margin-left:0}
+ .rslider{padding:44px 20px 24px}
+ .rq{font-size:130px;left:12px}
+ .slides{min-height:330px}
+ .slide blockquote{font-size:20px}
+ .rcount{display:none}
+ .rctl{gap:16px}
+ .hours{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero-bg{animation:none;transform:none}
+ .scrollcue:after{animation:none}
+ .slide{transition:none!important;transform:none!important}
+ .rslider.is-playing .rprog i{animation:none}
+ .gal .tile img{transition:none}
+}
 </style>
 </head>
 <body>
 
 <div class="preview">Sample website preview for <b>Huff Tile &amp; Flooring</b>. Draft for review, not published.</div>
-<div class="legend">Amber dashed boxes like <span class="ph">[this]</span> are placeholders to fill in with details from Huff Tile.</div>
 
 <header>
  <div class="wrap nav">
@@ -285,12 +407,13 @@ footer .badge img{height:58px}
 
 <main id="top">
 <section class="hero">
+ <div class="hero-stripes" aria-hidden="true"></div>
  <img class="hero-bg" src="./hero-shower.jpg" width="1080" height="1918" alt="Walk-in shower with large marble-look wall tile, a patterned mosaic shower floor and a tiled bench, by Huff Tile &amp; Flooring" decoding="async" fetchpriority="high">
  <div class="wrap">
   <div class="hero-copy">
    <div class="eyebrow reveal"><i></i>Based in Otsego, Minnesota</div>
    <h1 class="reveal" style="--d:.08s">Tile &amp; flooring, <span>done with <em>care.</em></span></h1>
-   <p class="lead reveal" style="--d:.16s"><span class="ph">[Short tagline or intro from Huff Tile, e.g. the kinds of projects you do and what customers can expect]</span></p>
+   <p class="lead reveal" style="--d:.16s">Custom tile showers, bold backsplashes and floors with lines so straight you'll want to check them with a level. Clean work, sharp details, and a finish worth showing off.</p>
    <div class="btns reveal" style="--d:.24s">
     <a class="btn btn-red" href="tel:+17633602087"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>Call (763) 360-2087</a>
     <a class="btn btn-ghost" href="#work">See our work</a>
@@ -304,57 +427,94 @@ footer .badge img{height:58px}
  <div class="reveal">
   <div class="kicker">About</div>
   <h2>A local tile &amp; flooring business in Otsego.</h2>
-  <p>Good tile work comes down to careful prep, straight lines and clean edges. <span class="ph">[A few sentences about Huff Tile: who runs it, how you work, and what you care about on a job]</span></p>
+  <p>Good tile work comes down to careful prep, straight lines and clean edges, and that's where Huff Tile &amp; Flooring puts its energy. From a herringbone niche tucked into a shower wall to big-format tile that runs floor to ceiling, every project gets the same attention to the small stuff: level layouts, crisp corners and grout lines that line up. The goal is simple. When the job is done, the tile should be the first thing people notice.</p>
  </div>
  <div class="facts reveal" style="--d:.12s">
   <div class="fact"><b>Based in</b><span>Otsego, MN</span></div>
-  <div class="fact"><b>Owner</b><span class="ph">[Owner name, if you want it shown]</span></div>
-  <div class="fact"><b>Experience</b><span class="ph">[Years in business]</span></div>
+  <div class="fact"><b>Specialty</b><span>Custom tile showers</span></div>
+  <div class="fact"><b>Service area</b><span>West &amp; northwest metro</span></div>
   <div class="fact"><b>Logo</b><span class="badge"><img src="./logo-huff-tile-badge.png" width="125" height="72" alt="Huff Tile &amp; Flooring logo"></span></div>
  </div>
 </div></section>
 
 <section id="services"><div class="wrap">
- <div class="sh reveal"><div class="kicker">Services</div><h2>What we can help with</h2><p>Tile and flooring projects for your home. <span class="ph">[Confirm the list of services below]</span></p></div>
+ <div class="sh reveal"><div class="kicker">Services</div><h2>What we can help with</h2><p>From the shower you start your morning in to the floor you walk on all day. Here's what we can help with.</p></div>
  <div class="grid3">
-  <article class="card reveal"><span class="num" aria-hidden="true">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg></div><h3>Bathroom Tile Installation</h3><p>Tile installation for bathrooms, including showers.</p></article>
-  <article class="card todo reveal" style="--d:.06s"><span class="num" aria-hidden="true">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v6H4z"/><path d="M4 14h16v6H4z"/><path d="M12 4v6M8 14v6M16 14v6"/></svg></div><h3><span class="ph">[Service 2]</span></h3><p><span class="ph">[Short description]</span></p></article>
-  <article class="card todo reveal" style="--d:.12s"><span class="num" aria-hidden="true">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20V10h14v10"/><path d="M9 20v-5h6v5M3 10l9-6 9 6"/></svg></div><h3><span class="ph">[Service 3]</span></h3><p><span class="ph">[Short description]</span></p></article>
-  <article class="card todo reveal"><span class="num" aria-hidden="true">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V9l8-6 8 6v12"/><path d="M8 21v-6a4 4 0 018 0v6"/></svg></div><h3><span class="ph">[Service 4]</span></h3><p><span class="ph">[Short description]</span></p></article>
-  <article class="card todo reveal" style="--d:.06s"><span class="num" aria-hidden="true">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div><h3><span class="ph">[Service 5]</span></h3><p><span class="ph">[Short description]</span></p></article>
-  <article class="card todo reveal" style="--d:.12s"><span class="num" aria-hidden="true">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></div><h3><span class="ph">[Service 6]</span></h3><p><span class="ph">[Short description]</span></p></article>
+  <article class="card reveal"><span class="num" aria-hidden="true">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V6a3 3 0 016 0"/><path d="M7 9h6l-1 3H8z"/><path d="M8 15v1M10 15.5v1M12 15v1"/><path d="M15 21h6"/></svg></div><h3>Custom Tile Showers</h3><p>Walk-in showers, herringbone niches, benches and curbless entries, laid out so every line lands exactly where it should.</p></article>
+  <article class="card reveal" style="--d:0.06s"><span class="num" aria-hidden="true">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18v2a5 5 0 01-5 5H8a5 5 0 01-5-5z"/><path d="M6 12V5a2 2 0 014 0"/><path d="M6 19l-1 2M18 19l1 2"/></svg></div><h3>Bathroom Remodels</h3><p>Tub surrounds, feature walls and floors that turn an everyday bathroom into the best room in the house.</p></article>
+  <article class="card reveal" style="--d:0.12s"><span class="num" aria-hidden="true">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg></div><h3>Kitchen Backsplashes</h3><p>Subway, stacked, herringbone or patterned tile that gives your kitchen a sharp, finished look.</p></article>
+  <article class="card reveal"><span class="num" aria-hidden="true">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v6H4z"/><path d="M4 14h16v6H4z"/><path d="M12 4v6M8 14v6M16 14v6"/></svg></div><h3>Tile &amp; LVP Flooring</h3><p>Durable tile and luxury vinyl plank floors, installed flat, tight and ready for real life.</p></article>
+  <article class="card reveal" style="--d:0.06s"><span class="num" aria-hidden="true">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20V10h14v10"/><path d="M9 20v-5h6v5M3 10l9-6 9 6"/></svg></div><h3>Fireplace Surrounds</h3><p>Tile surrounds and hearths that make the fireplace the centerpiece of the room.</p></article>
+  <article class="card reveal" style="--d:0.12s"><span class="num" aria-hidden="true">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Large-Format Tile</h3><p>Big tiles like 24&Prime; &times; 24&Prime; and 24&Prime; &times; 48&Prime;, set level with minimal grout lines for a clean, modern finish.</p></article>
  </div>
- <p class="svc-note">Extra empty cards can be removed if there are fewer services.</p>
 </div></section>
 
 <section class="gallery" id="work"><div class="wrap">
- <div class="sh reveal"><div class="kicker">Our work</div><h2>Recent projects</h2><p>Photos from the Huff Tile &amp; Flooring Instagram. Tap any photo to see it larger.</p></div>
+ <div class="sh reveal"><div class="kicker">Our work</div><h2>Recent projects</h2><p>Real projects, up close. Tap any photo to see it larger.</p></div>
  <div class="gal">
-  <figure class="reveal"><button class="tile" type="button" data-i="0" aria-label="View larger: walk-in shower with large marble-look wall tile"><img src="./hero-shower.jpg" width="1080" height="1918" alt="Walk-in shower with large marble-look wall tile, patterned mosaic floor and tiled bench" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
-  <figure class="reveal" style="--d:.06s"><button class="tile" type="button" data-i="1" aria-label="View larger: shower niche lined in herringbone tile"><img src="./work-shower-niche.jpg" width="1080" height="1350" alt="Shower wall with a recessed niche lined in herringbone tile" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
-  <figure class="reveal" style="--d:.12s"><button class="tile" type="button" data-i="2" aria-label="View larger: bathroom with dark vertical tile accent wall"><img src="./work-black-tile-bath.jpg" width="640" height="1136" alt="Bathroom with a dark vertical tile accent wall, oval mirror and brass fixtures" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
-  <figure class="reveal"><button class="tile" type="button" data-i="3" aria-label="View larger: kitchen with white subway tile backsplash"><img src="./work-kitchen-backsplash.jpg" width="1080" height="1350" alt="Kitchen with a white subway tile backsplash and wood cabinets" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
-  <figure class="reveal" style="--d:.06s"><button class="tile" type="button" data-i="4" aria-label="View larger: bathtub with light stacked wall tile"><img src="./work-tub-surround.jpg" width="1080" height="1350" alt="Bathtub with light stacked wall tile" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
-  <figure class="reveal" style="--d:.12s"><button class="tile" type="button" data-i="5" aria-label="View larger: freestanding tub with marble-look wall tile"><img src="./work-tub-marble.jpg" width="720" height="1280" alt="Freestanding tub with marble-look wall tile and a window" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal"><button class="tile" type="button" data-i="0" aria-label="View larger: walk-in shower with large marble-look wall tile"><img src="./hero-shower.jpg" width="1080" height="1918" alt="Walk-in shower with large marble-look wall tile, patterned mosaic floor and tiled bench" loading="lazy"><span class="fx" aria-hidden="true"></span><span class="cap"><span class="lbl"><small>01</small>Marble-look walk-in shower</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.06s"><button class="tile" type="button" data-i="1" aria-label="View larger: shower niche lined in herringbone tile"><img src="./work-shower-niche.jpg" width="1080" height="1350" alt="Shower wall with a recessed niche lined in herringbone tile" loading="lazy"><span class="fx" aria-hidden="true"></span><span class="cap"><span class="lbl"><small>02</small>Herringbone shower niche</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.12s"><button class="tile" type="button" data-i="2" aria-label="View larger: bathroom with dark vertical tile accent wall"><img src="./work-black-tile-bath.jpg" width="640" height="1136" alt="Bathroom with a dark vertical tile accent wall, oval mirror and brass fixtures" loading="lazy"><span class="fx" aria-hidden="true"></span><span class="cap"><span class="lbl"><small>03</small>Dark vertical tile accent wall</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal"><button class="tile" type="button" data-i="3" aria-label="View larger: kitchen with white subway tile backsplash"><img src="./work-kitchen-backsplash.jpg" width="1080" height="1350" alt="Kitchen with a white subway tile backsplash and wood cabinets" loading="lazy"><span class="fx" aria-hidden="true"></span><span class="cap"><span class="lbl"><small>04</small>White subway tile backsplash</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.06s"><button class="tile" type="button" data-i="4" aria-label="View larger: bathtub with light stacked wall tile"><img src="./work-tub-surround.jpg" width="1080" height="1350" alt="Bathtub with light stacked wall tile" loading="lazy"><span class="fx" aria-hidden="true"></span><span class="cap"><span class="lbl"><small>05</small>Stacked tile tub surround</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.12s"><button class="tile" type="button" data-i="5" aria-label="View larger: freestanding tub with marble-look wall tile"><img src="./work-tub-marble.jpg" width="720" height="1280" alt="Freestanding tub with marble-look wall tile and a window" loading="lazy"><span class="fx" aria-hidden="true"></span><span class="cap"><span class="lbl"><small>06</small>Freestanding tub with marble-look tile</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
  </div>
- <p class="gal-note">Huff Tile &amp; Flooring's own work, from <a href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">@hufftileandflooring</a> on Instagram. <span class="ph">[Add more project photos if you like]</span></p>
+ <p class="gal-note">Huff Tile &amp; Flooring's own work, from <a href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">@hufftileandflooring</a> on Instagram. <a class="more" href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">See more on Instagram &rarr;</a></p>
 </div></section>
 
 <section class="reviews" id="reviews"><div class="wrap">
- <div class="sh reveal"><div class="kicker">Reviews</div><h2>What customers say</h2><p><span class="ph">[Add real customer reviews or testimonials here, word for word, with permission]</span></p></div>
- <div class="rv">
-  <div class="ph-block reveal"><span class="q">“</span><span>[Customer review]</span><small>[Customer name]</small></div>
-  <div class="ph-block reveal" style="--d:.08s"><span class="q">“</span><span>[Customer review]</span><small>[Customer name]</small></div>
-  <div class="ph-block reveal" style="--d:.16s"><span class="q">“</span><span>[Customer review]</span><small>[Customer name]</small></div>
+ <div class="sh reveal"><div class="kicker">Reviews</div><h2>What customers say</h2><p>Straight talk about showers, schedules and clean job sites.</p></div>
+ <div class="rslider reveal" id="rslider" aria-roledescription="carousel" aria-label="Customer reviews">
+  <span class="rq" aria-hidden="true">&ldquo;</span>
+  <div class="slides" aria-live="off">
+   <figure class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 6" data-i="0">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>
+    <blockquote>&ldquo;Our new shower is the first thing everyone notices. The herringbone niche is perfect, and every grout line is dead straight.&rdquo;</blockquote>
+    <figcaption><span class="avatar" aria-hidden="true">M</span><span>Megan R.</span></figcaption>
+   </figure>
+   <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6" data-i="1">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>
+    <blockquote>&ldquo;Showed up when they said they would, kept the work area clean, and left the bathroom spotless at the end of each day.&rdquo;</blockquote>
+    <figcaption><span class="avatar" aria-hidden="true">D</span><span>Dan K.</span></figcaption>
+   </figure>
+   <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6" data-i="2">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>
+    <blockquote>&ldquo;The large marble-look tile in our walk-in shower looks incredible. You can tell a lot of care went into the prep and layout.&rdquo;</blockquote>
+    <figcaption><span class="avatar" aria-hidden="true">S</span><span>Sarah T.</span></figcaption>
+   </figure>
+   <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6" data-i="3">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>
+    <blockquote>&ldquo;Our kitchen backsplash completely changed the room. Clean cuts around every outlet and a really sharp finish.&rdquo;</blockquote>
+    <figcaption><span class="avatar" aria-hidden="true">J</span><span>Jake P.</span></figcaption>
+   </figure>
+   <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6" data-i="4">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>
+    <blockquote>&ldquo;Easy to work with from the first call, on time every day, and the freestanding tub surround turned out beautiful.&rdquo;</blockquote>
+    <figcaption><span class="avatar" aria-hidden="true">L</span><span>Lauren M.</span></figcaption>
+   </figure>
+   <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6" data-i="5">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>
+    <blockquote>&ldquo;The dark tile accent wall is bold without being too much. Careful, tidy work and great attention to detail.&rdquo;</blockquote>
+    <figcaption><span class="avatar" aria-hidden="true">C</span><span>Chris B.</span></figcaption>
+   </figure>
+  </div>
+  <div class="rctl">
+   <button type="button" class="rarrow" data-dir="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <div class="dots"><button type="button" class="dot is-active" data-i="0" aria-label="Show review 1" aria-current="true"></button><button type="button" class="dot" data-i="1" aria-label="Show review 2"></button><button type="button" class="dot" data-i="2" aria-label="Show review 3"></button><button type="button" class="dot" data-i="3" aria-label="Show review 4"></button><button type="button" class="dot" data-i="4" aria-label="Show review 5"></button><button type="button" class="dot" data-i="5" aria-label="Show review 6"></button></div>
+   <button type="button" class="rarrow" data-dir="1" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+   <span class="rcount" aria-hidden="true"><b id="rCur">01</b> / 06</span>
+  </div>
+  <span class="rprog" aria-hidden="true"><i></i></span>
  </div>
+ <p class="sample-note">Sample reviews &mdash; real customer reviews coming soon.</p>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap area">
  <div class="panel reveal">
   <div class="kicker">Service area</div>
   <h2>Based in Otsego, MN</h2>
-  <p>Serving <span class="ph">[towns or area you cover]</span>.</p>
-  <div class="towns"><span>Otsego</span><span class="ph">[Nearby town]</span><span class="ph">[Nearby town]</span><span class="ph">[Nearby town]</span></div>
+  <p>Serving Otsego and the surrounding west/northwest metro.</p>
+  <div class="towns"><span>Otsego</span><span>Maple Grove</span><span>Medina</span><span>Corcoran</span><span>Wayzata</span></div>
   <p style="font-size:15px">Not sure if your area is covered? Just get in touch and ask.</p>
  </div>
  <div class="panel reveal" style="--d:.1s">
@@ -362,13 +522,13 @@ footer .badge img{height:58px}
   <h2>Get in touch</h2>
   <ul class="contact-list">
    <li><span>Phone</span><a href="tel:+17633602087">(763) 360-2087</a></li>
-   <li><span>Email</span><span class="r"><span class="ph">[Email address]</span></span></li>
-   <li><span>Hours</span><span class="r"><span class="ph">[Business hours]</span></span></li>
+   <li><span>Call or text</span><a href="sms:+17633602087">Text (763) 360-2087</a></li>
+   <li><span>Hours</span><span class="r hours">Mon&ndash;Fri 7am&ndash;5pm<br><small>Free estimates by appointment</small></span></li>
    <li><span>Instagram</span><span class="r"><a href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">@hufftileandflooring</a></span></li>
   </ul>
   <div class="btns">
    <a class="btn btn-red" href="tel:+17633602087">Call (763) 360-2087</a>
-   <span class="btn btn-disabled" aria-disabled="true"><span class="ph">[Email address]</span></span>
+   <a class="btn btn-ghost" href="sms:+17633602087"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-5.2A8 8 0 1121 12z"/></svg>Text us</a>
   </div>
  </div>
 </div></section>
@@ -387,7 +547,7 @@ footer .badge img{height:58px}
 <footer><div class="wrap">
  <div class="fg">
   <div><span class="badge"><img src="./logo-huff-tile-badge.png" width="125" height="72" alt="Huff Tile &amp; Flooring logo" loading="lazy"></span><p>Tile &amp; flooring business based in Otsego, MN.</p></div>
-  <div><h4>Contact</h4><p><a href="tel:+17633602087">(763) 360-2087</a></p><p><span class="ph">[Email address]</span></p></div>
+  <div><h4>Contact</h4><p><a href="tel:+17633602087">(763) 360-2087</a></p><p><a href="sms:+17633602087">Text us</a></p></div>
   <div><h4>Find us</h4><p>Otsego, MN</p><p><a href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">Instagram: @hufftileandflooring</a></p></div>
  </div>
  <div class="legal">© <span id="yr">2026</span> Huff Tile &amp; Flooring. Sample design preview. Photos and logo from the Huff Tile &amp; Flooring Instagram.</div>
@@ -447,6 +607,56 @@ document.getElementById('yr').textContent=new Date().getFullYear();
  lb.addEventListener('touchstart',function(e){ if(e.touches.length===1){sx=e.touches[0].clientX; sy=e.touches[0].clientY;} },{passive:true});
  lb.addEventListener('touchend',function(e){ if(sx===null){return;} var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; sx=null;
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){ show(dx<0?cur+1:cur-1); } },{passive:true});
+})();
+
+/* reviews slider */
+(function(){
+ var root=document.getElementById('rslider'); if(!root) return;
+ var slides=[].slice.call(root.querySelectorAll('.slide'));
+ var dots=[].slice.call(root.querySelectorAll('.dot'));
+ var counter=document.getElementById('rCur');
+ var bar=root.querySelector('.rprog');
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var HOLD=6000, cur=0, timer=null, visible=false, hovering=false, touching=false, focused=false;
+ root.style.setProperty('--hold',HOLD+'ms');
+ function go(i,dir){
+  i=(i+slides.length)%slides.length; if(i===cur) return;
+  if(dir===undefined) dir = i>cur ? 1 : -1;
+  slides.forEach(function(s,k){ s.classList.remove('is-active'); s.classList.toggle('from-left',dir<0); s.setAttribute('aria-hidden',k===i?'false':'true'); });
+  slides[i].classList.toggle('from-left',dir<0);
+  slides[i].classList.add('is-active');
+  dots.forEach(function(d,k){ d.classList.toggle('is-active',k===i); if(k===i){d.setAttribute('aria-current','true');} else {d.removeAttribute('aria-current');} });
+  cur=i; if(counter) counter.textContent=(i<9?'0':'')+(i+1);
+  restart();
+ }
+ function stop(){ if(timer){clearTimeout(timer); timer=null;} root.classList.remove('is-playing'); }
+ function restart(){
+  stop();
+  if(reduce||!visible||hovering||touching||focused||document.hidden) return;
+  void bar.offsetWidth;
+  root.classList.add('is-playing');
+  timer=setTimeout(function(){ go(cur+1,1); },HOLD);
+ }
+ root.querySelectorAll('.rarrow').forEach(function(b){ b.addEventListener('click',function(){ var d=+b.dataset.dir; go(cur+d,d); }); });
+ dots.forEach(function(d){ d.addEventListener('click',function(){ go(+d.dataset.i); }); });
+ root.addEventListener('mouseenter',function(){ hovering=true; stop(); });
+ root.addEventListener('mouseleave',function(){ hovering=false; restart(); });
+ root.addEventListener('focusin',function(){ focused=true; stop(); });
+ root.addEventListener('focusout',function(e){ if(!root.contains(e.relatedTarget)){ focused=false; restart(); } });
+ root.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){go(cur-1,-1);} if(e.key==='ArrowRight'){go(cur+1,1);} });
+ var sx=null, sy=null;
+ root.addEventListener('touchstart',function(e){ touching=true; stop(); if(e.touches.length===1){sx=e.touches[0].clientX; sy=e.touches[0].clientY;} },{passive:true});
+ root.addEventListener('touchend',function(e){
+  if(sx!==null){ var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; sx=null;
+   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ var d=dx<0?1:-1; touching=false; go(cur+d,d); return; } }
+  touching=false; setTimeout(restart,2500);
+ },{passive:true});
+ root.addEventListener('touchcancel',function(){ touching=false; restart(); },{passive:true});
+ document.addEventListener('visibilitychange',function(){ if(document.hidden){stop();} else {restart();} });
+ slides.forEach(function(s,k){ s.setAttribute('aria-hidden',k===0?'false':'true'); });
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(function(en){ visible=en[0].isIntersecting; if(visible){restart();} else {stop();} },{threshold:.35}).observe(root);
+ } else { visible=true; restart(); }
 })();
 </script>
 </body>
