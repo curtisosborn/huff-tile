@@ -320,10 +320,12 @@ footer .badge img{height:58px}
  -webkit-mask-image:linear-gradient(120deg,transparent 40%,#000);mask-image:linear-gradient(120deg,transparent 40%,#000)}
 .rq{position:absolute;left:26px;top:6px;font-family:Georgia,serif;font-size:190px;line-height:1;color:var(--red);opacity:.32;pointer-events:none}
 .slides{position:relative;display:grid;min-height:250px}
-.slide{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity 1.2s ease-in-out,transform 1.6s cubic-bezier(.25,.1,.25,1),visibility 0s linear 1.6s;margin:0}
-.slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity 1.4s ease-in-out .5s,transform 1.8s cubic-bezier(.22,.61,.36,1) .5s,visibility 0s}
-.slide.from-left{transform:translateX(-60px)}
-.slide.is-active.from-left{transform:none}
+.slide{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;visibility:hidden;transform:translateX(110%);transition:transform 1.1s cubic-bezier(.65,0,.35,1),opacity 1.1s ease,visibility 0s linear 1.1s;margin:0;will-change:transform}
+.slide.is-active{opacity:1;visibility:visible;transform:translateX(0);transition:transform 1.1s cubic-bezier(.65,0,.35,1),opacity 1.1s ease,visibility 0s}
+.slide.out-left{transform:translateX(-110%)}
+.slide.out-right{transform:translateX(110%)}
+.slide.in-left{transform:translateX(-110%)}
+.slide.no-anim{transition:none!important}
 .stars{display:flex;gap:5px;margin-bottom:18px}
 .stars svg{width:24px;height:24px;fill:#F2B632}
 .slide blockquote{font-size:clamp(21px,2.4vw,29px);line-height:1.4;color:#fff;font-weight:500;max-width:760px;margin-bottom:24px}
@@ -800,9 +802,14 @@ document.getElementById('yr').textContent=new Date().getFullYear();
  function go(i,dir){
   i=(i+slides.length)%slides.length; if(i===cur) return;
   if(dir===undefined) dir = i>cur ? 1 : -1;
-  slides.forEach(function(s,k){ s.classList.remove('is-active'); s.classList.toggle('from-left',dir<0); s.setAttribute('aria-hidden',k===i?'false':'true'); });
-  slides[i].classList.toggle('from-left',dir<0);
-  slides[i].classList.add('is-active');
+  var oldS=slides[cur], newS=slides[i];
+  slides.forEach(function(s,k){ if(s!==oldS&&s!==newS){ s.classList.add('no-anim'); s.classList.remove('is-active','out-left','out-right','in-left'); } s.setAttribute('aria-hidden',k===i?'false':'true'); });
+  newS.classList.add('no-anim'); newS.classList.remove('is-active','out-left','out-right','in-left');
+  if(dir<0) newS.classList.add('in-left');
+  void newS.offsetWidth;
+  newS.classList.remove('no-anim'); slides.forEach(function(s){ s.classList.remove('no-anim'); });
+  oldS.classList.remove('is-active'); oldS.classList.add(dir<0?'out-right':'out-left');
+  newS.classList.remove('in-left'); newS.classList.add('is-active');
   dots.forEach(function(d,k){ d.classList.toggle('is-active',k===i); if(k===i){d.setAttribute('aria-current','true');} else {d.removeAttribute('aria-current');} });
   cur=i; if(counter) counter.textContent=(i<9?'0':'')+(i+1);
   restart();
