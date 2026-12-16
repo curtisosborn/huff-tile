@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17181B">
+<title>Huff Tile &amp; Flooring | Tile &amp; Flooring in Otsego, MN</title>
+<meta name="description" content="Huff Tile &amp; Flooring, based in Otsego, MN. Sample website preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./favicon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#1B1C1F;--bg2:#212226;--bg3:#282A2E;--bg0:#131417;
+ --red:#C8102E;--red-d:#A30D25;--red-l:#F0566B;
+ --white:#FFFFFF;--text:#EDEDEF;--muted:#ABADB3;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);
+ --grout:rgba(255,255,255,.035);
+ --ph-bg:#3A3012;--ph-ink:#FFD84D;--ph-line:#E0B526;
+ --head:"Anton",Impact,"Arial Narrow",sans-serif;
+ --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--body);color:var(--text);background-color:var(--bg);
+ background-image:linear-gradient(var(--grout) 1px,transparent 1px),linear-gradient(90deg,var(--grout) 1px,transparent 1px);
+ background-size:56px 56px;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:.98;letter-spacing:.015em;text-transform:uppercase;color:var(--white)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--red-l);outline-offset:3px}
+
+/* sample banner */
+.preview{background:var(--bg0);color:#b9bbc1;font-size:13px;text-align:center;padding:8px 14px;border-bottom:3px solid var(--red)}
+.preview b{color:#fff}
+
+/* placeholders: amber dashed, clearly marked on dark */
+.ph{display:inline;background:var(--ph-bg);color:var(--ph-ink);border:2px dashed var(--ph-line);border-radius:6px;padding:1px 8px;font-family:var(--body);font-weight:600;font-size:.92em;letter-spacing:0;text-transform:none;line-height:1.5;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ph-block{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;text-align:left;background:repeating-linear-gradient(135deg,#3A3012 0 14px,#433816 14px 28px);border:3px dashed var(--ph-line);border-radius:4px;color:var(--ph-ink);font-weight:700;padding:26px;min-height:220px}
+.ph-block small{font-weight:500;font-size:15px;opacity:.9}
+.legend{background:#26200E;border-bottom:1px solid #5a4a16;color:#F1D77A;font-size:14px;padding:9px 14px;text-align:center}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(23,24,27,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:88px;gap:16px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.badge{display:inline-flex;background:#fff;border-radius:8px;padding:7px 12px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 22px -12px rgba(0,0,0,.8)}
+.badge img{height:56px;width:auto}
+nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-family:var(--head);font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:#D7D8DC;position:relative;padding:6px 0}
+nav a:not(.btn):after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--red);transition:right .25s}
+nav a:not(.btn):hover{color:#fff}
+nav a:not(.btn):hover:after{right:0}
+
+/* buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:3px;font-family:var(--head);font-weight:400;font-size:20px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;transition:background .18s,border-color .18s,transform .18s,color .18s;line-height:1.1;text-align:center;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-d);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.btn-white{background:#fff;color:#141518}
+.btn-white:hover{background:#E6E6E8;transform:translateY(-2px)}
+.btn-disabled{border-color:var(--line2);background:transparent;cursor:default}
+.nav .btn{padding:10px 18px;font-size:18px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--bg0);isolation:isolate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(90deg,rgba(15,16,18,.95) 0%,rgba(15,16,18,.82) 36%,rgba(15,16,18,.32) 68%,rgba(15,16,18,.18) 100%),
+ linear-gradient(0deg,var(--bg) 0%,rgba(27,28,31,0) 28%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 55%);mask-image:linear-gradient(90deg,#000 0%,transparent 55%)}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:600px;padding-top:48px;padding-bottom:64px}
+.hero-copy{max-width:780px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:#fff;font-family:var(--head);font-size:18px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow i{width:34px;height:4px;background:var(--red);display:inline-block}
+.hero h1{font-size:clamp(60px,8.2vw,112px);line-height:.9;margin-bottom:22px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hero h1 span{color:var(--red);-webkit-text-stroke:0}
+.hero h1 span em{font-style:normal;color:var(--white)}
+.hero p.lead{font-size:20px;color:#D3D4D8;max-width:36em;margin-bottom:30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-tag{position:absolute;right:22px;bottom:34px;display:flex;align-items:center;gap:12px;background:rgba(19,20,23,.82);border:1px solid var(--line2);border-left:4px solid var(--red);padding:12px 16px;font-size:15px;color:#fff;backdrop-filter:blur(6px)}
+.hero-tag .sw{display:grid;grid-template-columns:repeat(3,11px);gap:3px}
+.hero-tag .sw b{width:11px;height:11px;display:block}
+
+/* sections */
+section{padding:96px 0;position:relative}
+.sh{max-width:720px;margin-bottom:44px}
+.sh h2{font-size:clamp(42px,5.6vw,68px);margin-bottom:14px}
+.sh p{color:var(--muted);font-size:18px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--red-l);font-family:var(--head);font-size:18px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.kicker:before{content:"";width:30px;height:4px;background:var(--red)}
+
+/* about */
+.about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:84px 0;
+ background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px}
+.about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+.about h2{font-size:clamp(38px,4.6vw,58px);margin-bottom:16px}
+.about p{color:var(--muted);font-size:18px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.06);padding:6px;border:1px solid var(--line)}
+.fact{background:var(--bg);padding:22px 22px;min-height:118px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.fact:before{content:"";position:absolute;left:0;top:0;width:4px;height:28px;background:var(--red)}
+.fact b{display:block;font-family:var(--head);font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:400}
+.fact span{font-weight:600;font-size:20px;color:#fff}
+.fact .badge{align-self:flex-start;padding:5px 9px}
+.fact .badge img{height:50px}
+
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.06);padding:6px;border:1px solid var(--line)}
+.card{background:var(--bg2);padding:30px 26px 28px;position:relative;overflow:hidden;transition:background .25s,transform .25s}
+.card:hover{background:var(--bg3)}
+.card .num{position:absolute;right:18px;top:10px;font-family:var(--head);font-size:64px;line-height:1;color:rgba(255,255,255,.06);letter-spacing:.02em}
+.card .ic{width:54px;height:54px;border:2px solid var(--red);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:rgba(200,16,46,.12);transition:background .25s}
+.card:hover .ic{background:var(--red)}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:28px;margin-bottom:8px;letter-spacing:.03em}
+.card p{color:var(--muted);font-size:16.5px}
+.card.todo{background:repeating-linear-gradient(135deg,#202124 0 16px,#242528 16px 32px)}
+.card.todo .ic{border-style:dashed;border-color:#6b6d74;background:transparent;color:#8b8d94}
+.svc-note{margin-top:20px;font-size:15px;color:var(--muted)}
+
+/* gallery */
+.gallery{background:var(--bg0);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:270px;gap:8px}
+.gal figure{position:relative;overflow:hidden;background:#222;margin:0}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal .tile{display:block;width:100%;height:100%;border:0;padding:0;background:none;cursor:zoom-in;position:relative;overflow:hidden}
+.gal .tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+.gal .tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,12,.78) 0%,rgba(10,10,12,0) 45%);opacity:.85;transition:opacity .3s}
+.gal .tile:hover img,.gal .tile:focus-visible img{transform:scale(1.07)}
+.gal .cap{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#fff;font-family:var(--head);letter-spacing:.08em;text-transform:uppercase;font-size:17px;pointer-events:none;text-align:left}
+.gal .cap .zoom{width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--red);border-radius:2px;transform:translateY(6px);opacity:0;transition:.3s}
+.gal .tile:hover .zoom,.gal .tile:focus-visible .zoom{opacity:1;transform:none}
+.gal .cap .zoom svg{width:18px;height:18px}
+.gal figure:before{content:"";position:absolute;left:0;top:0;width:0;height:4px;background:var(--red);z-index:3;transition:width .35s}
+.gal figure:hover:before{width:100%}
+.gal-note{margin-top:22px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gal-note a{color:#fff;font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
+
+/* lightbox */
+.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+.lb::backdrop{background:rgba(8,8,10,.94)}
+.lb[open]{display:flex;align-items:center;justify-content:center}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:64px 72px 76px;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);border-bottom:4px solid var(--red)}
+.lb-btn{position:absolute;width:50px;height:50px;border-radius:3px;border:1px solid rgba(255,255,255,.25);background:rgba(27,28,31,.85);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.lb-btn:hover{background:var(--red)}
+.lb-btn svg{width:24px;height:24px}
+.lb-close{top:14px;right:14px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+.lb-info{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:15px;color:#cfd0d4;padding:0 16px}
+.lb-info b{color:#fff;font-weight:600}
+.lb-info .n{font-family:var(--head);letter-spacing:.1em;color:var(--red-l);margin-right:10px}
+
+/* reviews */
+.reviews{background:var(--bg)}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv .ph-block .q{font-size:64px;line-height:.6;font-family:Georgia,serif;opacity:.7;margin-top:14px}
+
+/* area + contact */
+.contact{background:var(--bg2);border-top:1px solid var(--line);
+ background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--red);padding:40px 38px}
+.panel h2{font-size:clamp(36px,4vw,50px);margin-bottom:14px}
+.panel p{color:var(--muted)}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.towns span:not(.ph){border:1px solid var(--line2);padding:6px 16px;font-weight:600;color:#fff;background:var(--bg3)}
+.towns .ph{padding:6px 14px}
+.contact-list{list-style:none;margin:8px 0 26px}
+.contact-list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contact-list li>span:first-child{font-family:var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-size:17px}
+.contact-list a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red)}
+.contact-list a:hover{color:var(--red-l)}
+
+/* cta */
+.cta{background:var(--red);padding:70px 0;overflow:hidden;
+ background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(40px,5.4vw,66px);margin-bottom:8px}
+.cta p{color:#FFE3E7;font-size:19px}
+
+/* footer */
+footer{background:var(--bg0);color:#b9bbc1;padding:56px 0 30px;border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer h4{font-family:var(--head);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-size:22px;margin-bottom:10px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{color:var(--red-l)}
+footer .badge{margin-bottom:14px}
+footer .badge img{height:58px}
+.legal{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;font-size:13px;color:#8d8f96}
+
+/* mobile call bar */
+.callbar{display:none}
+
+/* reveal */
+.rv-anim .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv-anim .reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+ .about .wrap,.area{grid-template-columns:1fr;gap:40px}
+ .grid3,.rv{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:230px}
+ .gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+ nav ul li:not(:last-child){display:none}
+ .hero:before{background:linear-gradient(0deg,rgba(15,16,18,.96) 0%,rgba(15,16,18,.8) 50%,rgba(15,16,18,.42) 100%)}
+ .hero:after{-webkit-mask-image:linear-gradient(0deg,#000,transparent 70%);mask-image:linear-gradient(0deg,#000,transparent 70%)}
+ .hero .wrap{justify-content:flex-end;min-height:700px;padding-bottom:96px}
+ .hero-bg{object-position:center 40%}
+ .hero-tag{right:auto;left:22px;bottom:22px}
+}
+@media (max-width:600px){
+ body{font-size:16px;padding-bottom:64px}
+ .nav{height:74px}
+ .badge{padding:5px 9px;border-radius:7px}
+ .badge img{height:46px}
+ .nav .btn{padding:9px 13px;font-size:16px}
+ .hero .wrap{padding-top:28px;padding-bottom:80px;min-height:520px}
+ .hero h1{font-size:clamp(56px,16.5vw,72px)}
+ .hero p.lead{font-size:17.5px;margin-bottom:24px}
+ .hero h1{margin-bottom:18px}
+ .eyebrow{margin-bottom:16px}
+ .hero-tag{font-size:14px;padding:9px 12px}
+ section{padding:68px 0}
+ .about{padding:64px 0}
+ .grid3,.rv,.facts{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr 1fr}
+ .fact{padding:18px 16px;min-height:104px}
+ .fact span{font-size:18px}
+ .card{padding:26px 22px}
+ .gal{grid-auto-rows:200px;gap:6px}
+ .gal figure:nth-child(6){grid-column:span 2;aspect-ratio:auto}
+ .gal figure:nth-child(6) img{object-position:center 35%}
+ .gal .cap{font-size:14px;left:10px;right:10px;bottom:10px}
+ .gal .cap .zoom{display:none}
+ .btns .btn{width:100%}
+ /* the fixed call bar already offers the call, so the hero keeps just the work button */
+ .hero .btns .btn-red{display:none}
+ .panel{padding:30px 22px}
+ .fg{grid-template-columns:1fr}
+ .contact-list li{flex-direction:column;align-items:flex-start;gap:4px}
+ .cta .wrap{flex-direction:column;align-items:stretch;text-align:left}
+ .lb-stage{padding:64px 10px 84px}
+ .lb-prev,.lb-next{top:auto;bottom:14px;transform:none}
+ .lb-prev{left:14px}.lb-next{right:14px}
+ .lb-info{bottom:26px;padding:0 76px}
+ .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--red);color:#fff;text-decoration:none;align-items:center;justify-content:center;gap:10px;height:60px;font-family:var(--head);font-size:22px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 -8px 24px -12px rgba(0,0,0,.8);padding-bottom:env(safe-area-inset-bottom)}
+ .callbar svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+ .rv-anim .reveal{opacity:1;transform:none}
+ .gal .tile:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="preview">Sample website preview for <b>Huff Tile &amp; Flooring</b>. Draft for review, not published.</div>
+<div class="legend">Amber dashed boxes like <span class="ph">[this]</span> are placeholders to fill in with details from Huff Tile.</div>
+
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Huff Tile &amp; Flooring home">
+   <span class="badge"><img src="./logo-huff-tile-badge.png" width="125" height="72" alt="Huff Tile &amp; Flooring logo"></span>
+  </a>
+  <nav aria-label="Main"><ul>
+   <li><a href="#services">Services</a></li>
+   <li><a href="#work">Our Work</a></li>
+   <li><a href="#reviews">Reviews</a></li>
+   <li><a href="#contact">Contact</a></li>
+   <li><a class="btn btn-red" href="tel:+17633602087">Call (763) 360-2087</a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <img class="hero-bg" src="./hero-shower.jpg" width="1080" height="1918" alt="Walk-in shower with large marble-look wall tile, a patterned mosaic shower floor and a tiled bench, by Huff Tile &amp; Flooring" decoding="async" fetchpriority="high">
+ <div class="wrap">
+  <div class="hero-copy">
+   <div class="eyebrow reveal"><i></i>Based in Otsego, Minnesota</div>
+   <h1 class="reveal" style="--d:.08s">Tile &amp; flooring, <span>done with <em>care.</em></span></h1>
+   <p class="lead reveal" style="--d:.16s"><span class="ph">[Short tagline or intro from Huff Tile, e.g. the kinds of projects you do and what customers can expect]</span></p>
+   <div class="btns reveal" style="--d:.24s">
+    <a class="btn btn-red" href="tel:+17633602087"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>Call (763) 360-2087</a>
+    <a class="btn btn-ghost" href="#work">See our work</a>
+   </div>
+  </div>
+  <div class="hero-tag"><span class="sw" aria-hidden="true"><b style="background:#5470A0"></b><b style="background:#E11F28"></b><b style="background:#86B145"></b><b style="background:#9451A0"></b><b style="background:#F6C835"></b><b style="background:#EF8C26"></b></span><span>Huff Tile &amp; Flooring project</span></div>
+ </div>
+</section>
+
+<section class="about" id="about"><div class="wrap">
+ <div class="reveal">
+  <div class="kicker">About</div>
+  <h2>A local tile &amp; flooring business in Otsego.</h2>
+  <p>Good tile work comes down to careful prep, straight lines and clean edges. <span class="ph">[A few sentences about Huff Tile: who runs it, how you work, and what you care about on a job]</span></p>
+ </div>
+ <div class="facts reveal" style="--d:.12s">
+  <div class="fact"><b>Based in</b><span>Otsego, MN</span></div>
+  <div class="fact"><b>Owner</b><span class="ph">[Owner name, if you want it shown]</span></div>
+  <div class="fact"><b>Experience</b><span class="ph">[Years in business]</span></div>
+  <div class="fact"><b>Logo</b><span class="badge"><img src="./logo-huff-tile-badge.png" width="125" height="72" alt="Huff Tile &amp; Flooring logo"></span></div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <div class="sh reveal"><div class="kicker">Services</div><h2>What we can help with</h2><p>Tile and flooring projects for your home. <span class="ph">[Confirm the list of services below]</span></p></div>
+ <div class="grid3">
+  <article class="card reveal"><span class="num" aria-hidden="true">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg></div><h3>Bathroom Tile Installation</h3><p>Tile installation for bathrooms, including showers.</p></article>
+  <article class="card todo reveal" style="--d:.06s"><span class="num" aria-hidden="true">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v6H4z"/><path d="M4 14h16v6H4z"/><path d="M12 4v6M8 14v6M16 14v6"/></svg></div><h3><span class="ph">[Service 2]</span></h3><p><span class="ph">[Short description]</span></p></article>
+  <article class="card todo reveal" style="--d:.12s"><span class="num" aria-hidden="true">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20V10h14v10"/><path d="M9 20v-5h6v5M3 10l9-6 9 6"/></svg></div><h3><span class="ph">[Service 3]</span></h3><p><span class="ph">[Short description]</span></p></article>
+  <article class="card todo reveal"><span class="num" aria-hidden="true">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V9l8-6 8 6v12"/><path d="M8 21v-6a4 4 0 018 0v6"/></svg></div><h3><span class="ph">[Service 4]</span></h3><p><span class="ph">[Short description]</span></p></article>
+  <article class="card todo reveal" style="--d:.06s"><span class="num" aria-hidden="true">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div><h3><span class="ph">[Service 5]</span></h3><p><span class="ph">[Short description]</span></p></article>
+  <article class="card todo reveal" style="--d:.12s"><span class="num" aria-hidden="true">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></div><h3><span class="ph">[Service 6]</span></h3><p><span class="ph">[Short description]</span></p></article>
+ </div>
+ <p class="svc-note">Extra empty cards can be removed if there are fewer services.</p>
+</div></section>
+
+<section class="gallery" id="work"><div class="wrap">
+ <div class="sh reveal"><div class="kicker">Our work</div><h2>Recent projects</h2><p>Photos from the Huff Tile &amp; Flooring Instagram. Tap any photo to see it larger.</p></div>
+ <div class="gal">
+  <figure class="reveal"><button class="tile" type="button" data-i="0" aria-label="View larger: walk-in shower with large marble-look wall tile"><img src="./hero-shower.jpg" width="1080" height="1918" alt="Walk-in shower with large marble-look wall tile, patterned mosaic floor and tiled bench" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.06s"><button class="tile" type="button" data-i="1" aria-label="View larger: shower niche lined in herringbone tile"><img src="./work-shower-niche.jpg" width="1080" height="1350" alt="Shower wall with a recessed niche lined in herringbone tile" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.12s"><button class="tile" type="button" data-i="2" aria-label="View larger: bathroom with dark vertical tile accent wall"><img src="./work-black-tile-bath.jpg" width="640" height="1136" alt="Bathroom with a dark vertical tile accent wall, oval mirror and brass fixtures" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal"><button class="tile" type="button" data-i="3" aria-label="View larger: kitchen with white subway tile backsplash"><img src="./work-kitchen-backsplash.jpg" width="1080" height="1350" alt="Kitchen with a white subway tile backsplash and wood cabinets" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.06s"><button class="tile" type="button" data-i="4" aria-label="View larger: bathtub with light stacked wall tile"><img src="./work-tub-surround.jpg" width="1080" height="1350" alt="Bathtub with light stacked wall tile" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+  <figure class="reveal" style="--d:.12s"><button class="tile" type="button" data-i="5" aria-label="View larger: freestanding tub with marble-look wall tile"><img src="./work-tub-marble.jpg" width="720" height="1280" alt="Freestanding tub with marble-look wall tile and a window" loading="lazy"><span class="cap"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></span></button></figure>
+ </div>
+ <p class="gal-note">Huff Tile &amp; Flooring's own work, from <a href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">@hufftileandflooring</a> on Instagram. <span class="ph">[Add more project photos if you like]</span></p>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+ <div class="sh reveal"><div class="kicker">Reviews</div><h2>What customers say</h2><p><span class="ph">[Add real customer reviews or testimonials here, word for word, with permission]</span></p></div>
+ <div class="rv">
+  <div class="ph-block reveal"><span class="q">“</span><span>[Customer review]</span><small>[Customer name]</small></div>
+  <div class="ph-block reveal" style="--d:.08s"><span class="q">“</span><span>[Customer review]</span><small>[Customer name]</small></div>
+  <div class="ph-block reveal" style="--d:.16s"><span class="q">“</span><span>[Customer review]</span><small>[Customer name]</small></div>
+ </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap area">
+ <div class="panel reveal">
+  <div class="kicker">Service area</div>
+  <h2>Based in Otsego, MN</h2>
+  <p>Serving <span class="ph">[towns or area you cover]</span>.</p>
+  <div class="towns"><span>Otsego</span><span class="ph">[Nearby town]</span><span class="ph">[Nearby town]</span><span class="ph">[Nearby town]</span></div>
+  <p style="font-size:15px">Not sure if your area is covered? Just get in touch and ask.</p>
+ </div>
+ <div class="panel reveal" style="--d:.1s">
+  <div class="kicker">Contact</div>
+  <h2>Get in touch</h2>
+  <ul class="contact-list">
+   <li><span>Phone</span><a href="tel:+17633602087">(763) 360-2087</a></li>
+   <li><span>Email</span><span class="r"><span class="ph">[Email address]</span></span></li>
+   <li><span>Hours</span><span class="r"><span class="ph">[Business hours]</span></span></li>
+   <li><span>Instagram</span><span class="r"><a href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">@hufftileandflooring</a></span></li>
+  </ul>
+  <div class="btns">
+   <a class="btn btn-red" href="tel:+17633602087">Call (763) 360-2087</a>
+   <span class="btn btn-disabled" aria-disabled="true"><span class="ph">[Email address]</span></span>
+  </div>
+ </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+ <div class="reveal">
+  <h2>Planning a tile or flooring project?</h2>
+  <p>Call to talk about your project and ask about an estimate.</p>
+ </div>
+ <div class="btns reveal" style="--d:.1s">
+  <a class="btn btn-white" href="tel:+17633602087">Call (763) 360-2087</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><span class="badge"><img src="./logo-huff-tile-badge.png" width="125" height="72" alt="Huff Tile &amp; Flooring logo" loading="lazy"></span><p>Tile &amp; flooring business based in Otsego, MN.</p></div>
+  <div><h4>Contact</h4><p><a href="tel:+17633602087">(763) 360-2087</a></p><p><span class="ph">[Email address]</span></p></div>
+  <div><h4>Find us</h4><p>Otsego, MN</p><p><a href="https://www.instagram.com/hufftileandflooring" target="_blank" rel="noopener">Instagram: @hufftileandflooring</a></p></div>
+ </div>
+ <div class="legal">© <span id="yr">2026</span> Huff Tile &amp; Flooring. Sample design preview. Photos and logo from the Huff Tile &amp; Flooring Instagram.</div>
+</div></footer>
+
+<a class="callbar" href="tel:+17633602087"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>Call (763) 360-2087</a>
+
+<dialog class="lb" id="lb" aria-label="Project photo viewer">
+ <div class="lb-stage" id="lbStage">
+  <img id="lbImg" src="./hero-shower.jpg" alt="">
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-info"><span class="n" id="lbN"></span><b>Huff Tile &amp; Flooring work</b></div>
+ </div>
+</dialog>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* scroll reveal */
+(function(){
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=document.querySelectorAll('.reveal');
+ if(reduce||!('IntersectionObserver' in window)){return;}
+ document.documentElement.classList.add('rv-anim');
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+ },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ els.forEach(function(el){io.observe(el);});
+ /* anything already on screen at load is shown right away (no hidden buttons near the bottom edge) */
+ function showVisible(){ els.forEach(function(el){ if(el.classList.contains('in')) return; var r=el.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0){ el.classList.add('in'); io.unobserve(el);} }); }
+ setTimeout(showVisible,60);
+ var tick=false;
+ function onMove(){ if(tick) return; tick=true; setTimeout(function(){ tick=false; showVisible(); },80); }
+ window.addEventListener('scroll',onMove,{passive:true});
+ window.addEventListener('resize',onMove);
+})();
+
+/* lightbox */
+(function(){
+ var lb=document.getElementById('lb'), img=document.getElementById('lbImg'), n=document.getElementById('lbN');
+ var tiles=[].slice.call(document.querySelectorAll('.gal .tile'));
+ var items=tiles.map(function(t){var i=t.querySelector('img');return {src:i.getAttribute('src'),alt:i.getAttribute('alt')};});
+ var cur=0, opener=null;
+ function show(i){cur=(i+items.length)%items.length; img.src=items[cur].src; img.alt=items[cur].alt; n.textContent=(cur+1)+' / '+items.length;}
+ function open(i,el){opener=el; show(i); if(lb.showModal){lb.showModal();} else {lb.setAttribute('open','');} document.documentElement.style.overflow='hidden';}
+ function close(){ if(lb.open&&lb.close){lb.close();} else {lb.removeAttribute('open');} }
+ tiles.forEach(function(t){ t.addEventListener('click',function(){open(+t.dataset.i,t);}); });
+ document.getElementById('lbClose').addEventListener('click',close);
+ document.getElementById('lbPrev').addEventListener('click',function(){show(cur-1);});
+ document.getElementById('lbNext').addEventListener('click',function(){show(cur+1);});
+ lb.addEventListener('click',function(e){ if(e.target===lb||e.target.id==='lbStage'){close();} });
+ lb.addEventListener('close',function(){ document.documentElement.style.overflow=''; if(opener){opener.focus();} });
+ lb.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){show(cur-1);} if(e.key==='ArrowRight'){show(cur+1);} });
+ var sx=null, sy=null;
+ lb.addEventListener('touchstart',function(e){ if(e.touches.length===1){sx=e.touches[0].clientX; sy=e.touches[0].clientY;} },{passive:true});
+ lb.addEventListener('touchend',function(e){ if(sx===null){return;} var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; sx=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){ show(dx<0?cur+1:cur-1); } },{passive:true});
+})();
+</script>
+</body>
+</html>
